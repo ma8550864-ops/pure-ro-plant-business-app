@@ -1,10 +1,14 @@
 
-const CACHE_NAME = "pure-ro-plant-v2";
+const CACHE_NAME = "pure-ro-plant-v3";
 
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
     "./manifest.json",
+
+    "./assest/icon-192.png",
+    "./assest/icon-512.png",
+
     "./css/style.css",
 
     "./js/supabase-config.js",
@@ -30,7 +34,7 @@ self.addEventListener("install", event => {
     self.skipWaiting();
 });
 
-// Activate and remove old cache
+// Activate
 self.addEventListener("activate", event => {
     event.waitUntil(
         caches.keys().then(keys =>
@@ -53,11 +57,7 @@ self.addEventListener("fetch", event => {
 
     const url = new URL(request.url);
 
-    // Never cache Supabase or other external requests.
-    // Always get fresh cloud data from the network.
-    if (url.origin !== self.location.origin) {
-        return;
-    }
+    if (url.origin !== self.location.origin) return;
 
     event.respondWith(
         fetch(request)
@@ -82,10 +82,7 @@ self.addEventListener("fetch", event => {
                 }
 
                 return new Response("Offline - file unavailable", {
-                    status: 503,
-                    headers: {
-                        "Content-Type": "text/plain"
-                    }
+                    status: 503
                 });
             })
     );

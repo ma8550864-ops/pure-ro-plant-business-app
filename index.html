@@ -444,7 +444,6 @@
     </main>
 </div>
 
-
 <!-- Supabase Library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -462,6 +461,28 @@
 <script src="js/bill-generator.js"></script>
 <script src="js/app.js"></script>
 
+<!-- PWA Service Worker Registration -->
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", async () => {
+        try {
+            const registration = await navigator.serviceWorker.register(
+                "./service-worker.js"
+            );
+
+            console.log(
+                "PURE RO PLANT Service Worker Registered Successfully!",
+                registration.scope
+            );
+        } catch (error) {
+            console.error(
+                "Service Worker Registration Failed:",
+                error
+            );
+        }
+    });
+}
+</script>
 
 </body>
 </html>
