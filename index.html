@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#087f8c">
+    <meta name="description" content="PURE RO PLANT Business Management System">
+
+    <title>PURE RO PLANT | Management System</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">💧</div>
+            <div>
+                <h2>PURE RO</h2>
+                <span>PLANT MANAGEMENT</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboardPage">▦ Dashboard</button>
+            <button class="nav-link" data-page="customersPage">♙ Customers</button>
+            <button class="nav-link" data-page="deliveriesPage">🚚 Deliveries</button>
+            <button class="nav-link" data-page="paymentsPage">₹ Payments</button>
+            <button class="nav-link" data-page="reportsPage">▤ Reports</button>
+            <button class="nav-link" data-page="billGeneratorPage">🧾 Bill Generator</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-info">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Business Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+            <div>
+                <h2 id="pageHeading">Dashboard</h2>
+                <p>Welcome to PURE RO PLANT</p>
+            </div>
+            <div id="currentDate" class="topbar-date"></div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboardPage">
+            <div class="page-heading">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Your business at a glance</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Customers</span>
+                    <h2 id="totalCustomers">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Today's Bottles</span>
+                    <h2 id="todayBottles">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Total Received</span>
+                    <h2 id="totalReceived">Rs. 0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Total Pending</span>
+                    <h2 id="totalPending">Rs. 0</h2>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="section-header">
+                    <h3>Recent Deliveries</h3>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Bottles</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardDeliveries"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section class="page" id="customersPage">
+            <div class="page-heading">
+                <div>
+                    <h2>Customers</h2>
+                    <p>Manage your customers</p>
+                </div>
+                <button class="primary-btn" id="addCustomerBtn">+ Add Customer</button>
+            </div>
+
+            <div class="toolbar">
+                <input type="search" id="customerSearch" placeholder="Search customer...">
+                <select id="customerTypeFilter">
+                    <option value="all">All Customers</option>
+                    <option value="daily">Daily</option>
+                    <option value="monthly">Monthly</option>
+                </select>
+            </div>
+
+            <div class="customer-grid" id="customerList"></div>
+        </section>
+
+        <!-- CUSTOMER FORM -->
+        <section class="page" id="customerFormPage">
+            <div class="page-heading">
+                <div>
+                    <h2 id="customerFormHeading">Add Customer</h2>
+                    <p>Enter customer information</p>
+                </div>
+                <button class="secondary-btn" data-back="customersPage">← Back</button>
+            </div>
+
+            <form id="customerForm" class="content-card">
+                <input type="hidden" id="customerId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="customerName">Customer Name *</label>
+                        <input id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number</label>
+                        <input id="customerPhone" type="tel">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">Address</label>
+                        <input id="customerAddress">
+                    </div>
+                    <div class="form-group">
+                        <label for="billingType">Billing Type *</label>
+                        <select id="billingType" required>
+                            <option value="daily">Daily</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bottlePrice">Price Per Bottle (Rs.) *</label>
+                        <input id="bottlePrice" type="number" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="openingBalance">Opening Balance (Rs.)</label>
+                        <input id="openingBalance" type="number" step="0.01" value="0">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="primary-btn" type="submit">Save Customer</button>
+                    <button class="secondary-btn" type="button" data-back="customersPage">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- CUSTOMER PROFILE -->
+        <section class="page" id="customerProfilePage">
+            <div class="page-heading">
+                <div>
+                    <h2>Customer Profile</h2>
+                    <p>Complete customer account and history</p>
+                </div>
+                <button class="secondary-btn" data-back="customersPage">← Customers</button>
+            </div>
+
+            <div class="content-card profile-header">
+                <div>
+                    <h2 id="profileName"></h2>
+                    <p id="profilePhone"></p>
+                    <p id="profileAddress"></p>
+                    <span id="profileBillingType" class="type-badge"></span>
+                </div>
+                <div class="profile-buttons">
+                    <button id="editCustomerBtn" class="secondary-btn">Edit</button>
+                    <button id="deleteCustomerBtn" class="danger-btn">Delete</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Bottles</span>
+                    <h2 id="profileTotalBottles">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Total Bill</span>
+                    <h2 id="profileTotalBill">Rs. 0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Received</span>
+                    <h2 id="profileReceived">Rs. 0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Pending</span>
+                    <h2 id="profilePending">Rs. 0</h2>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <button id="profileAddDelivery" class="primary-btn">+ Add Delivery</button>
+                <button id="profileAddPayment" class="primary-btn">+ Receive Payment</button>
+            </div>
+
+            <div class="content-card">
+                <div class="section-header">
+                    <h3>Monthly Account</h3>
+                    <input type="month" id="profileMonth">
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Opening Balance</span>
+                        <h3 id="monthOpening">Rs. 0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Monthly Bottles</span>
+                        <h3 id="monthBottles">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Monthly Bill</span>
+                        <h3 id="monthBill">Rs. 0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Closing Balance</span>
+                        <h3 id="monthClosing">Rs. 0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Delivery History</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Date</th><th>Bottles</th><th>Rate</th><th>Amount</th></tr></thead>
+                        <tbody id="profileDeliveryHistory"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Payment History</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Date</th><th>Amount</th><th>Note</th></tr></thead>
+                        <tbody id="profilePaymentHistory"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- DELIVERIES -->
+        <section class="page" id="deliveriesPage">
+            <div class="page-heading">
+                <div><h2>Deliveries</h2><p>Daily bottle delivery records</p></div>
+                <button class="primary-btn" id="addDeliveryBtn">+ Add Delivery</button>
+            </div>
+
+            <div class="toolbar">
+                <input type="month" id="deliveryMonth">
+                <input type="search" id="deliverySearch" placeholder="Search customer...">
+            </div>
+
+            <div class="content-card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Customer</th><th>Date</th><th>Bottles</th><th>Rate</th><th>Amount</th></tr></thead>
+                        <tbody id="deliveryList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- DELIVERY FORM -->
+        <section class="page" id="deliveryFormPage">
+            <div class="page-heading">
+                <div><h2>Add Delivery</h2><p>Record bottle delivery</p></div>
+            </div>
+
+            <form id="deliveryForm" class="content-card">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="deliveryCustomer">Customer *</label>
+                        <select id="deliveryCustomer" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryDate">Delivery Date *</label>
+                        <input type="date" id="deliveryDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryBottles">Bottles *</label>
+                        <input type="number" id="deliveryBottles" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryRate">Rate Per Bottle *</label>
+                        <input type="number" id="deliveryRate" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryAmount">Total Amount</label>
+                        <input type="number" id="deliveryAmount" readonly>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Delivery</button>
+                    <button type="button" class="secondary-btn" data-back="deliveriesPage">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- PAYMENTS -->
+        <section class="page" id="paymentsPage">
+            <div class="page-heading">
+                <div><h2>Payments</h2><p>Manage customer payments</p></div>
+                <button class="primary-btn" id="addPaymentBtn">+ Receive Payment</button>
+            </div>
+
+            <div class="content-card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Customer</th><th>Date</th><th>Amount</th><th>Note</th></tr></thead>
+                        <tbody id="paymentList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAYMENT FORM -->
+        <section class="page" id="paymentFormPage">
+            <div class="page-heading">
+                <div><h2>Receive Payment</h2><p>Record customer payment</p></div>
+            </div>
+
+            <form id="paymentForm" class="content-card">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="paymentCustomer">Customer *</label>
+                        <select id="paymentCustomer" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentDate">Payment Date *</label>
+                        <input type="date" id="paymentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentAmount">Amount (Rs.) *</label>
+                        <input type="number" id="paymentAmount" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentNote">Note</label>
+                        <input id="paymentNote" placeholder="Optional note">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Payment</button>
+                    <button type="button" class="secondary-btn" data-back="paymentsPage">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page" id="reportsPage">
+            <div class="page-heading">
+                <div><h2>Reports</h2><p>Daily and monthly business reports</p></div>
+            </div>
+
+            <div class="toolbar">
+                <select id="reportType">
+                    <option value="daily">Daily Report</option>
+                    <option value="monthly">Monthly Report</option>
+                </select>
+                <input type="date" id="reportDate">
+                <input type="month" id="reportMonth">
+                <button class="primary-btn" id="generateReportBtn">Generate Report</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><span>Total Bottles</span><h2 id="reportBottles">0</h2></div>
+                <div class="stat-card"><span>Total Sales</span><h2 id="reportSales">Rs. 0</h2></div>
+                <div class="stat-card"><span>Payments Received</span><h2 id="reportReceived">Rs. 0</h2></div>
+            </div>
+
+            <div class="content-card">
+                <h3>Report Details</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Customer</th><th>Bottles</th><th>Bill</th><th>Received</th></tr></thead>
+                        <tbody id="reportList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BILL GENERATOR -->
+        <section class="page" id="billGeneratorPage">
+            <div class="page-heading">
+                <div><h2>Monthly Bill Generator</h2><p>Generate date-wise monthly customer invoices</p></div>
+            </div>
+
+            <div class="content-card">
+                <h3>Generate Customer Bill</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="billCustomer">Monthly Customer *</label>
+                        <select id="billCustomer" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="billMonth">Billing Month *</label>
+                        <input type="month" id="billMonth" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="primary-btn" type="button" id="generateBillBtn">Generate Bill</button>
+                </div>
+            </div>
+
+            <div class="content-card" id="billPreview">
+                <div class="empty-state">Select a monthly customer and month to generate a bill.</div>
+            </div>
+
+            <div class="form-actions" id="billActions" hidden>
+                <button class="primary-btn" id="printBillBtn" type="button">Print / Save PDF</button>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+
+<!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Supabase Configuration -->
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-auth.js"></script>
+
+<!-- Existing App Files -->
+<script src="js/supabase-data.js"></script>
+<script src="js/customers.js"></script>
+<script src="js/deliveries.js"></script>
+<script src="js/payments.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/bill-generator.js"></script>
+<script src="js/app.js"></script>
+
+
+</body>
+</html>
